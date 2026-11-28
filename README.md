@@ -104,9 +104,12 @@ basaltwater-web preview start vector-pose --project . -- \
 ```
 
 The native `dev:web` and `preview:web` commands remain available without
-Basaltwater. Pull requests and main pushes run `npm run check`, `npm test` and
-`npm run build:web`; only main publishes the Pages site. Windows release
-packaging remains a separate tag workflow.
+Basaltwater. Run `npm run check`, `npm test`, and `npm run build:web` locally
+before opening a pull request. The repository's GitHub Actions policy allows
+only the repository owner to trigger workflows through pushes or manual
+dispatch. The web workflow runs on pushes to `main` and can also be run
+manually. It publishes GitHub Pages from `main`. Windows release packaging runs
+on version tag pushes.
 
 ## Local output and cleanup
 
