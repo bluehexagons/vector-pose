@@ -111,6 +111,11 @@ dispatch. The web workflow runs on pushes to `main` and can also be run
 manually. It publishes GitHub Pages from `main`. Windows release packaging runs
 on version tag pushes.
 
+Forge's native rebuild uses a local compatibility adapter to extract headers
+with the patched `tar` 8 package. After updating Forge or `node-gyp`, verify a
+fresh header download and run `npm run package`. Remove the adapter once the
+upstream downloader supports a patched archive reader.
+
 ## Local output and cleanup
 
 `.basaltwater/cleanup.json` documents generated `out/`, `dist-web/` and `.vite/`
