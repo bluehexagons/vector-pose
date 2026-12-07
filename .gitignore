@@ -101,3 +101,5 @@ example.zip
 /artifacts/
 /.basaltwater/*
 !/.basaltwater/cleanup.json
+
+/release/

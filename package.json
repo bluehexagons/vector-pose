@@ -4,12 +4,11 @@
   "version": "1.0.2",
   "private": true,
   "description": "Skeletal rigging software for Electron and the web",
-  "main": ".vite/build/main.cjs",
+  "main": "out/main/main.cjs",
   "scripts": {
-    "start": "electron-forge start",
-    "package": "electron-forge package",
-    "make": "electron-forge make",
-    "publish": "electron-forge release",
+    "start": "electron-vite dev",
+    "package": "npm run build:desktop && electron-builder --dir --publish never",
+    "make": "npm run build:desktop && electron-builder --publish never",
     "dev:web": "vite --config vite.web.config.mts",
     "build:web": "vite build --config vite.web.config.mts",
     "preview:web": "vite preview --config vite.web.config.mts",
@@ -19,25 +18,17 @@
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
     "typecheck": "tsc --noEmit",
-    "check": "npm run format:check && npm run lint && npm run typecheck"
+    "check": "npm run format:check && npm run lint && npm run typecheck",
+    "build:desktop": "electron-vite build"
   },
   "devDependencies": {
-    "@electron-forge/cli": "^8.0.1",
-    "@electron-forge/maker-deb": "^8.0.1",
-    "@electron-forge/maker-rpm": "^8.0.1",
-    "@electron-forge/maker-squirrel": "^8.0.1",
-    "@electron-forge/maker-zip": "^8.0.1",
-    "@electron-forge/plugin-fuses": "^8.0.1",
-    "@electron-forge/plugin-vite": "^8.0.1",
-    "@electron-forge/publisher-github": "^8.0.1",
-    "@electron-forge/shared-types": "^8.0.1",
-    "@electron/fuses": "^2.1.3",
-    "@types/electron-squirrel-startup": "^1.0.2",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vector-pose/node-gyp-tar-compat": "file:tools/node-gyp-tar-compat",
     "electron": "^45.5.0",
+    "electron-builder": "27.0.0-alpha.17",
+    "electron-vite": "^6.0.0",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
     "oxlint-tsgolint": "^7.0.2009",
@@ -55,23 +46,23 @@
     "npm": ">=10.9.0"
   },
   "packageManager": "npm@12.2.3",
-  "allowScripts": {
-    "electron-winstaller@5.4.4": true
-  },
   "overrides": {
     "extract-zip": "npm:@electron-internal/extract-zip@^1.0.6",
     "tmp": "^0.2.7",
     "node-gyp": {
       "tar": "file:../../tools/node-gyp-tar-compat"
+    },
+    "app-builder-lib": {
+      "@electron/get": {
+        "undici": "^7.30.1"
+      }
     }
   },
   "dependencies": {
     "@bluehexagons/easing": "^0.4.2",
-    "electron-squirrel-startup": "^1.0.1",
     "gl-matrix": "^3.4.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "update-electron-app": "^3.3.0",
     "zod": "^4.6.7"
   }
 }

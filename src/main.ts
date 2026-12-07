@@ -1,13 +1,6 @@
 import {app, BrowserWindow, dialog, ipcMain} from 'electron';
-import squirrelStarted from 'electron-squirrel-startup';
 import fs from 'fs/promises';
 import path from 'path';
-import 'update-electron-app';
-
-// Handle creating/removing shortcuts on Windows when installing/uninstalling.
-if (squirrelStarted) {
-  app.quit();
-}
 
 ipcMain.handle('dialog:showOpen', async (_event, params) => {
   return await dialog.showOpenDialog(params);
@@ -110,7 +103,7 @@ const init = async () => {
       width: 1200,
       height: 800,
       webPreferences: {
-        preload: path.join(__dirname, 'preload.cjs'),
+        preload: path.join(__dirname, '../preload/preload.cjs'),
         contextIsolation: true,
         nodeIntegration: false,
         sandbox: true,
@@ -119,13 +112,11 @@ const init = async () => {
       autoHideMenuBar: true,
     });
 
-    // and load the index.html of the app.
-    if (MAIN_WINDOW_VITE_DEV_SERVER_URL) {
-      await mainWindow.loadURL(MAIN_WINDOW_VITE_DEV_SERVER_URL);
+    const devServer = !app.isPackaged && process.env.ELECTRON_RENDERER_URL;
+    if (devServer) {
+      await mainWindow.loadURL(devServer);
     } else {
-      await mainWindow.loadFile(
-        path.join(__dirname, `../renderer/${MAIN_WINDOW_VITE_NAME}/index.html`)
-      );
+      await mainWindow.loadFile(path.join(__dirname, '../renderer/index.html'));
     }
 
     // Open the DevTools.

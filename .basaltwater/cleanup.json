@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "instructions": "Read README.md. Use native Electron Forge/Vite commands; stop editor, preview, build and packaging jobs before cleanup. These rules describe scope, not standing permission to delete.",
+  "instructions": "Read README.md. Use native electron-builder/electron-vite commands; stop editor, preview, build and packaging jobs before cleanup. These rules describe scope, not standing permission to delete.",
   "preserve": ["src", "example", "test", "artifacts/archive"],
   "rules": [
     {
       "name": "generated-output",
       "strategy": "generated",
-      "paths": ["out", "dist-web", ".vite"],
+      "paths": ["out", "release", "dist-web", ".vite"],
       "instructions": "Reproduce using npm run package/make and npm run build:web. Retain packages needed for release or review before authorizing removal. Preview the shared remover; apply needs project-root writes for isolation. User artwork and prefab files are never generated output."
     },
     {

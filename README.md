@@ -19,7 +19,11 @@ trying the tool without installing it.
 
 ## Installation
 
-Windows releases can be found on the [Releases](https://github.com/bluehexagons/vector-pose/releases) page.
+Download the Windows installer from [GitHub Releases](https://github.com/bluehexagons/vector-pose/releases).
+When moving from the old Squirrel installer, save any open work, close Vector Pose,
+and uninstall it in Windows Settings before running the new installer. Saved
+`.fab.json` project files stay where you saved them. Future installers can be
+run over an existing NSIS installation.
 
 The browser edition is published at
 [bluehexagons.github.io/vector-pose](https://bluehexagons.github.io/vector-pose/).
@@ -73,9 +77,6 @@ npm run preview:web
 # Create distributables
 npm run make
 
-# Publish a new release
-npm run publish
-
 # Run linting
 npm run lint
 
@@ -106,20 +107,21 @@ basaltwater-web preview start vector-pose --project . -- \
 The native `dev:web` and `preview:web` commands remain available without
 Basaltwater. Run `npm run check`, `npm test`, and `npm run build:web` locally
 before opening a pull request. The repository's GitHub Actions policy allows
-only the repository owner to trigger workflows through pushes or manual
-dispatch. The web workflow runs on pushes to `main` and can also be run
-manually. It publishes GitHub Pages from `main`. Windows release packaging runs
-on version tag pushes.
+only the repository owner to trigger workflows. The web workflow publishes GitHub
+Pages from `main`. The **Windows package** workflow builds and checks the
+installer without publishing when run manually. Pushing a `v` tag matching
+`package.json` publishes the installer after that same check.
 
-Forge's native rebuild uses a local compatibility adapter to extract headers
-with the patched `tar` 8 package. After updating Forge or `node-gyp`, verify a
+The desktop build uses electron-vite and a pinned electron-builder 27 prerelease.
+The native header downloader uses a local compatibility adapter to extract headers
+with the patched `tar` 8 package. After updating electron-builder or `node-gyp`, verify a
 fresh header download and run `npm run package`. Remove the adapter once the
 upstream downloader supports a patched archive reader.
 
 ## Local output and cleanup
 
-`.basaltwater/cleanup.json` documents generated `out/`, `dist-web/` and `.vite/`
-directories. Forge packaging and Vite rebuild them. Stop the editor, preview,
+`.basaltwater/cleanup.json` documents generated `out/`, `release/`, `dist-web/`
+and historical `.vite/` directories. Packaging and Vite rebuild current outputs. Stop the editor, preview,
 build and packaging jobs first; retain any package needed for a release or review.
 On an updated Basaltwater installation, preview using:
 

@@ -1,0 +1,28 @@
+appId: io.github.bluehexagons.vector-pose
+directories:
+  output: release
+fileOptions:
+  files:
+    - out/**
+    - LICENSE
+electronFuses:
+  runAsNode: false
+  enableCookieEncryption: true
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+publish: null
+nativeModules:
+  npmRebuild: false
+win:
+  target: [nsis]
+nsis:
+  include: tools/installer.nsh
+  artifactName: ${name}-${version}.Setup.${ext}
+  deleteAppDataOnUninstall: false
+mac:
+  target: [zip]
+linux:
+  target: [deb, rpm]
+  category: Graphics

@@ -15,5 +15,5 @@
     "isolatedModules": true,
     "types": ["node", "vite/client"]
   },
-  "include": ["src", "forge.env.d.ts", "forge.config.ts", "vite.*.config.mts"]
+  "include": ["src", "electron.vite.config.mts", "vite.*.config.mts"]
 }
