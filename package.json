@@ -51,11 +51,6 @@
     "tmp": "^0.2.7",
     "node-gyp": {
       "tar": "file:../../tools/node-gyp-tar-compat"
-    },
-    "app-builder-lib": {
-      "@electron/get": {
-        "undici": "^7.30.1"
-      }
     }
   },
   "dependencies": {
