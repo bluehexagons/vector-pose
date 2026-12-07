@@ -321,9 +321,10 @@ export const AppRoot = () => {
       });
       newParent.getMovableNode().add(newNode);
 
-      updateSkele(base, `Added node ${newNode.id} to ${base.id}`);
+      updateSkele(base, `Added node ${newNode.id} to ${newParent.id}`);
+      focusNode({node: newNode});
     }
-  }, [lastActiveNode, skele, updateSkele]);
+  }, [focusNode, lastActiveNode, skele, updateSkele]);
 
   // Modify handleEditorMouseUp to match new dragStart type
   const handleEditorMouseUp = useCallback(() => {
@@ -892,9 +893,10 @@ export const AppRoot = () => {
       return getNodeActions({
         node,
         updateNode: updateSkele,
+        focusNode,
       });
     },
-    [updateSkele]
+    [focusNode, updateSkele]
   );
 
   const restoreHistoryState = useCallback(
@@ -909,6 +911,7 @@ export const AppRoot = () => {
   useKeyboardShortcuts({
     activeTab,
     updateSkele,
+    focusNode,
     restoreState: restoreHistoryState,
     history,
   });

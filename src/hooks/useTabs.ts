@@ -14,6 +14,11 @@ const renderSkele = (skele: SkeleNode) => ({
     : [],
 });
 
+const resolveSelection = (skele: SkeleNode, selection?: UiNode) => {
+  const node = selection && skele.findId(selection.node.id);
+  return node ? {node} : undefined;
+};
+
 let atomicCounter = 0;
 
 const createEmptyTab = (
@@ -55,18 +60,19 @@ export function useTabs() {
       markModified = true
     ) => {
       setTabs(current => {
+        const replaceSkeleton = (tab: TabData): TabData => ({
+          ...tab,
+          ...renderSkele(base),
+          skele: base,
+          activeNode: resolveSelection(base, tab.activeNode),
+          lastActiveNode: resolveSelection(base, tab.lastActiveNode),
+          isModified: markModified || tab.isModified,
+        });
         // First try to find tab by ID
         const existingTab = current.find(tab => tab.skele.id === base.id);
         if (existingTab) {
           return current.map(tab =>
-            tab === existingTab
-              ? {
-                  ...tab,
-                  ...renderSkele(base),
-                  skele: base,
-                  isModified: markModified ? true : existingTab.isModified,
-                }
-              : tab
+            tab === existingTab ? replaceSkeleton(tab) : tab
           );
         }
 
@@ -75,14 +81,7 @@ export function useTabs() {
           const fileTab = current.find(tab => tab.filePath === filePath);
           if (fileTab) {
             return current.map(tab =>
-              tab === fileTab
-                ? {
-                    ...tab,
-                    ...renderSkele(base),
-                    skele: base,
-                    isModified: markModified ? true : fileTab.isModified,
-                  }
-                : tab
+              tab === fileTab ? replaceSkeleton(tab) : tab
             );
           }
         }
@@ -156,8 +155,7 @@ export function useTabs() {
         tab.skele.id === tabId
           ? {
               ...tab,
-              activeNode: node,
-              lastActiveNode: tab.activeNode,
+              activeNode: resolveSelection(tab.skele, node),
             }
           : tab
       )
@@ -170,7 +168,7 @@ export function useTabs() {
         tab.skele.id === tabId
           ? {
               ...tab,
-              lastActiveNode: node,
+              lastActiveNode: resolveSelection(tab.skele, node),
             }
           : tab
       )

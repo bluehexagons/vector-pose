@@ -1,19 +1,7 @@
 import {MenuAction} from '../components/ContextMenu';
+import type {UiNode} from '../shared/types';
 import {icons} from './Icons';
 import {SkeleNode} from './SkeleNode';
-
-export interface NodeActionContext {
-  node: SkeleNode;
-  updateNode: (
-    node: SkeleNode,
-    description?: string,
-    continuityKey?: string
-  ) => void;
-  isCollapsed?: boolean;
-  isShrunken?: boolean;
-  onToggleCollapse?: () => void;
-  onToggleShrunken?: () => void;
-}
 
 interface NodeActionParams {
   node: SkeleNode;
@@ -22,10 +10,21 @@ interface NodeActionParams {
     description?: string,
     continuityKey?: string
   ) => void;
+  focusNode: (node: UiNode) => void;
+}
+
+export interface NodeActionContext extends NodeActionParams {
+  isCollapsed?: boolean;
+  isShrunken?: boolean;
+  onToggleCollapse?: () => void;
+  onToggleShrunken?: () => void;
 }
 
 export const nodeActions = {
-  delete: ({node, updateNode}: NodeActionParams) => {
+  delete: ({
+    node,
+    updateNode,
+  }: Pick<NodeActionParams, 'node' | 'updateNode'>) => {
     const clone = node.root.clone();
     const nodeToDelete = clone.findId(node.id);
     if (nodeToDelete?.parent) {
@@ -35,7 +34,7 @@ export const nodeActions = {
     }
   },
 
-  createChild: ({node, updateNode}: NodeActionParams) => {
+  createChild: ({node, updateNode, focusNode}: NodeActionParams) => {
     const clone = node.root.clone();
     const targetNode = clone.findId(node.id);
     if (!targetNode) return;
@@ -46,9 +45,10 @@ export const nodeActions = {
       clone,
       `Created node ${newNode.id} and added to ${targetNode.id}`
     );
+    focusNode({node: newNode});
   },
 
-  createParent: ({node, updateNode}: NodeActionParams) => {
+  createParent: ({node, updateNode, focusNode}: NodeActionParams) => {
     const clone = node.root.clone();
     const targetNode = clone.findId(node.id);
     if (targetNode?.parent) {
@@ -60,10 +60,14 @@ export const nodeActions = {
         clone,
         `Added node ${targetNode.id} to new parent node ${newParent.id}, added to ${parent.id}`
       );
+      focusNode({node: newParent});
     }
   },
 
-  toggleVisibility: ({node, updateNode}: NodeActionParams) => {
+  toggleVisibility: ({
+    node,
+    updateNode,
+  }: Pick<NodeActionParams, 'node' | 'updateNode'>) => {
     const clone = node.root.clone();
     const targetNode = clone.findId(node.id);
     if (targetNode) {
@@ -79,6 +83,7 @@ export const nodeActions = {
 export function getNodeActions({
   node,
   updateNode,
+  focusNode,
   isCollapsed,
   isShrunken,
   onToggleCollapse,
@@ -117,13 +122,13 @@ export function getNodeActions({
     {
       label: 'Create Child',
       icon: icons.addParent,
-      action: () => nodeActions.createChild({node, updateNode}),
+      action: () => nodeActions.createChild({node, updateNode, focusNode}),
       title: 'Append a new child node to this one',
     },
     {
       label: 'Create Parent',
       icon: icons.addParent,
-      action: () => nodeActions.createParent({node, updateNode}),
+      action: () => nodeActions.createParent({node, updateNode, focusNode}),
       title:
         'Append a new parent for this node to its parent, and add this node to that',
     },

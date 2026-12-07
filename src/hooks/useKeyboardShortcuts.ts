@@ -1,5 +1,5 @@
 import {useCallback, useEffect} from 'react';
-import type {TabData} from '../shared/types';
+import type {TabData, UiNode} from '../shared/types';
 import {nodeActions} from '../utils/nodeActions';
 import {SkeleNode} from '../utils/SkeleNode';
 
@@ -29,11 +29,13 @@ const keyBindings: Record<string, KeyBinding> = {
 export function useKeyboardShortcuts({
   activeTab,
   updateSkele,
+  focusNode,
   restoreState,
   history,
 }: {
   activeTab: TabData;
   updateSkele: (base: SkeleNode, description?: string) => void;
+  focusNode: (node: UiNode) => void;
   restoreState: (state: SkeleNode, filePath?: string) => void;
   history: History;
 }) {
@@ -71,7 +73,6 @@ export function useKeyboardShortcuts({
       const currentNode = targetNode
         ? activeTab.skele.findId(targetNode.id)
         : null;
-      if (binding.contexts.includes('node') && !currentNode) return;
 
       switch (binding.action) {
         case 'undo': {
@@ -92,12 +93,13 @@ export function useKeyboardShortcuts({
           nodeActions[binding.action]({
             node: currentNode,
             updateNode: updateSkele,
+            focusNode,
           });
           break;
         }
       }
     },
-    [activeTab, history, restoreState, updateSkele]
+    [activeTab, focusNode, history, restoreState, updateSkele]
   );
 
   useEffect(() => {

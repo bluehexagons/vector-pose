@@ -161,6 +161,7 @@ export const NodeItem: React.FC<NodeItemProps> = ({
         actions={getNodeActions({
           node,
           updateNode: onNodeUpdate,
+          focusNode,
           isCollapsed,
           isShrunken,
           onToggleCollapse: () => setIsCollapsed(!isCollapsed),
