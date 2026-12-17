@@ -48,6 +48,9 @@
   "packageManager": "npm@12.2.3",
   "overrides": {
     "extract-zip": "npm:@electron-internal/extract-zip@^1.0.6",
+    "app-builder-lib": {
+      "semver": "^7.8.6"
+    },
     "tmp": "^0.2.7",
     "node-gyp": {
       "tar": "file:../../tools/node-gyp-tar-compat"
